@@ -1,3 +1,4 @@
+// page.tsx
 "use client"
 
 import { useEffect, useState } from "react"
@@ -5,12 +6,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { getFromStorage, STORAGE_KEYS, type Announcement } from "@/utils/local-storage-utils"
-import { formatDateTime } from "@/lib/utils"
+// ⚠️ UPDATED IMPORT: Uses the new API utility file and function
+import { getAnnouncementsFromAPI, type Announcement } from "@/utils/api-utils" 
+import { formatDateTime, cn } from "@/lib/utils" 
 import { Bell, Calendar } from "lucide-react"
 import { EmptyState } from "@/components/empty-state"
 import { LoadingSpinner } from "@/components/loading-spinner"
-import { cn } from "@/lib/utils" // Import cn for cleaner conditional styling
+
 
 export default function AnnouncementsPage() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([])
@@ -19,11 +21,21 @@ export default function AnnouncementsPage() {
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null)
 
   useEffect(() => {
-    const data = getFromStorage<Announcement>(STORAGE_KEYS.ANNOUNCEMENTS)
-    const sorted = data.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    setAnnouncements(sorted)
-    setIsLoading(false)
-  }, [])
+    // 🔄 NEW: Asynchronous function to fetch data from the API
+    const fetchAnnouncements = async () => {
+        try {
+            const data = await getAnnouncementsFromAPI(); // Use the new API function
+            setAnnouncements(data);
+        } catch (error) {
+            console.error("Failed to fetch announcements:", error);
+            setAnnouncements([]);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    fetchAnnouncements();
+  }, []) 
 
   const categories = ["All", ...Array.from(new Set(announcements.map((a) => a.category).filter(Boolean)))]
 
@@ -33,7 +45,7 @@ export default function AnnouncementsPage() {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <LoadingSpinner />
+        <LoadingSpinner /> 
       </div>
     )
   }
@@ -43,7 +55,6 @@ export default function AnnouncementsPage() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          {/* Theme: Blue Icon Background */}
           <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Bell size={24} />
           </div>
@@ -58,7 +69,6 @@ export default function AnnouncementsPage() {
             {categories.map((category) => (
               <Button
                 key={category}
-                // Theme: Selected button is Yellow/Gold, unselected is Blue Outline
                 className={cn(
                   "text-sm transition-all duration-200",
                   selectedFilter === category
@@ -94,7 +104,6 @@ export default function AnnouncementsPage() {
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredAnnouncements.map((announcement) => (
-            // Pro Card Design: Subtle 3D lift on hover with Blue shadow/glow
             <Card 
                 key={announcement.id} 
                 className="group overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl group-hover:shadow-primary/20 flex flex-col"
@@ -118,7 +127,6 @@ export default function AnnouncementsPage() {
                     </div>
                     {announcement.category && (
                       <Badge 
-                        // Theme: Blue outline badge for clean category tag
                         variant="outline" 
                         className="text-xs border-primary text-primary bg-primary/10"
                       >
@@ -133,7 +141,6 @@ export default function AnnouncementsPage() {
                 <Button
                   variant="outline"
                   size="sm"
-                  // Theme: Read More button changes to Yellow/Gold on hover
                   className="w-full bg-transparent border-gray-200 transition-colors duration-200 hover:bg-yellow-400 hover:text-black hover:border-yellow-400"
                   onClick={() => setSelectedAnnouncement(announcement)}
                 >
@@ -147,7 +154,6 @@ export default function AnnouncementsPage() {
 
       {/* Full Announcement Dialog (WIDER VERSION) */}
       <Dialog open={!!selectedAnnouncement} onOpenChange={() => setSelectedAnnouncement(null)}>
-        {/* Changed to max-w-5xl (for maximum width) and ensured w-full */}
         <DialogContent className="w-full max-w-5xl max-h-[90vh] overflow-y-auto"> 
           {selectedAnnouncement && (
             <>
@@ -163,7 +169,6 @@ export default function AnnouncementsPage() {
               <DialogHeader>
                 <div className="flex items-start justify-between gap-4">
                   <DialogTitle className="text-2xl text-balance">{selectedAnnouncement.title}</DialogTitle>
-                  {/* Theme: Blue outline badge in dialog */}
                   {selectedAnnouncement.category && (
                     <Badge variant="outline" className="border-primary text-primary bg-primary/10">
                       {selectedAnnouncement.category}
