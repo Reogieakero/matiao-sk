@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+  /* Color System - Civic Blue & Community Green */
+  --color-primary: #1e40af; /* Trustworthy blue */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #16a34a; /* Community green */
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #0ea5e9; /* Bright accent blue */
+  --color-accent-foreground: #ffffff;
+
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #1e40af;
+
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  /* Semantic tokens */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-info: #0ea5e9;
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* shadcn/ui default styles */
+  --color-background-shadcn: var(--background);
+  --color-foreground-shadcn: var(--foreground);
+  --color-card-shadcn: var(--card);
+  --color-card-foreground-shadcn: var(--card-foreground);
+  --color-popover-shadcn: var(--popover);
+  --color-popover-foreground-shadcn: var(--popover-foreground);
+  --color-primary-shadcn: var(--primary);
+  --color-primary-foreground-shadcn: var(--primary-foreground);
+  --color-secondary-shadcn: var(--secondary);
+  --color-secondary-foreground-shadcn: var(--secondary-foreground);
+  --color-muted-shadcn: var(--muted);
+  --color-muted-foreground-shadcn: var(--muted-foreground);
+  --color-accent-shadcn: var(--accent);
+  --color-accent-foreground-shadcn: var(--accent-foreground);
+  --color-destructive-shadcn: var(--destructive);
+  --color-destructive-foreground-shadcn: var(--destructive-foreground);
+  --color-border-shadcn: var(--border);
+  --color-input-shadcn: var(--input);
+  --color-ring-shadcn: var(--ring);
+  --color-chart-1-shadcn: var(--chart-1);
+  --color-chart-2-shadcn: var(--chart-2);
+  --color-chart-3-shadcn: var(--chart-3);
+  --color-chart-4-shadcn: var(--chart-4);
+  --color-chart-5-shadcn: var(--chart-5);
+  --radius-sm-shadcn: calc(var(--radius) - 4px);
+  --radius-md-shadcn: calc(var(--radius) - 2px);
+  --radius-lg-shadcn: var(--radius);
+  --radius-xl-shadcn: calc(var(--radius) + 4px);
+  --color-sidebar-shadcn: var(--sidebar);
+  --color-sidebar-foreground-shadcn: var(--sidebar-foreground);
+  --color-sidebar-primary-shadcn: var(--sidebar-primary);
+  --color-sidebar-primary-foreground-shadcn: var(--sidebar-primary-foreground);
+  --color-sidebar-accent-shadcn: var(--sidebar-accent);
+  --color-sidebar-accent-foreground-shadcn: var(--sidebar-accent-foreground);
+  --color-sidebar-border-shadcn: var(--sidebar-border);
+  --color-sidebar-ring-shadcn: var(--sidebar-ring);
+}
+
+/* Base styles */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
